@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="app">
+        <img src="/static/MCL.svg" alt="MCL Logo" class="logo">
+
+        <form method="POST">
+            <label>
+                <input
+                    type="text"
+                    name="message"
+                    placeholder="Insert Message"
+                    value="{{ message or '' }}"
+                >
+            </label>
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if code %}
+        <div class="result-box">
+            {{ code }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
